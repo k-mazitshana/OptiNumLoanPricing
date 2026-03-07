@@ -1,0 +1,14 @@
+{% extends "loan_calculation/base.html" %}
+{% load crispy_forms_tags %}
+
+{% block heading %}
+Opti-Num Bank Loan Calculation:
+{% endblock %}
+
+{% block body %}
+    <form action="" method="post" style="max-width: 600px;">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <input type="submit" class="btn btn-primary" style="width: 100px;" value="OK">
+    </form>
+{% endblock %}

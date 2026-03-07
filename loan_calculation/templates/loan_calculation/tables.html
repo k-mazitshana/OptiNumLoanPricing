@@ -1,0 +1,46 @@
+{% extends "loan_calculation/base.html" %}
+
+{% block heading %}
+Opti-Num Bank Loan Tables:
+{% endblock %}
+
+{% block body %}
+    <table class="table">
+        <thead>
+            <tr>
+                <td><b>Parameter</b></td>
+                <td><b>Value</b></td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>JIBAR rate</td>
+                <td>8.25%</td>
+            </tr>
+            <tr>
+                <td>Liquidity rate</td>
+                <td>1.5%</td>
+            </tr>
+            <tr>
+                <td>Prime lending rate</td>
+                <td>11.75%</td>
+            </tr>
+            <tr>
+                <td>Operating Cost</td>
+                <td>Retail: R 3 500 + 0.5% of loan</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>Corporate: 0.17% of loan</td>
+            </tr>
+            <tr>
+                <td>Target RoE</td>
+                <td>15%</td>
+            </tr>
+            <tr>
+                <td>Cost of Equity</td>
+                <td>13%</td>
+            </tr>
+        </tbody>
+    </table>
+{% endblock %}

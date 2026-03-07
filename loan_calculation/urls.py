@@ -1,0 +1,9 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.index, name="index"),
+    path('success/<loan>', views.success, name="success"),
+    path('tables/', views.tables, name="tables")
+]
+#submitted
