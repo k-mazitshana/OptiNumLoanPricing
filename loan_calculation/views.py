@@ -2,7 +2,10 @@ from django.shortcuts import render, redirect
 from django.http import HttpResponseRedirect
 from .models import LoanApplication
 from .forms import LoanApplicationForm
- 
+
+def front(request):
+    return render(request, "loan_calculation/front.html")
+
 def index(request):
     if request.method == "POST":
         form = LoanApplicationForm(request.POST)
