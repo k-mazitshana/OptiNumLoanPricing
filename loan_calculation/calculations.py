@@ -2,6 +2,14 @@
 import numpy as np
 import pandas as pd
 
+#------ Import Calibration data for Loan Calculation -------#
+calibrationPD_df = pd.read_excel("data/calibration.xlsx", sheet_name="Sheet1")
+calibrationPD_df.index = [i for i in range(1, 11)]
+
+calibrationLGD_df = pd.read_excel("data/calibration.xlsx", sheet_name="Sheet2")
+calibrationLGD_df.index = calibrationLGD_df['Collateral_Type']
+
+#------- Define functions to calculate Interest Rate -------#
 def costFunds(jibar, liq):
     #This function calculates the cost of funds parameter of the interest rate.
     #The two parameters used are the JIBAR rate and Liquidity rate.
@@ -50,8 +58,8 @@ opC = opCost(typ="retail", rate=0.005, loan=100000)
 
 LI = loanInterest(CoF=cfunds, ECL=ecloss, RC=regCapital, OC=opC)
 
-print(f"The Cost of Funds rate is: {cfunds*100}%")
-print(f"Expected Credit Loss: {ecloss*100}%")
-print(f"Regulatory Capital requirement: {regCapital*100}%")
-print(f"Operating Cost interest rate: {opC*100}%")
-print(f"The final loan interest: {LI*100}%")
+#print(f"The Cost of Funds rate is: {cfunds*100}%")
+#print(f"Expected Credit Loss: {ecloss*100}%")
+#print(f"Regulatory Capital requirement: {regCapital*100}%")
+#print(f"Operating Cost interest rate: {opC*100}%")
+#print(f"The final loan interest: {LI*100}%")

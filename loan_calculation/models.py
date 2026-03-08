@@ -38,3 +38,30 @@ class Assumptions(models.Model):
 
     def __str__(self):
         return f"Assumptions and parameters: id = {self.id}"
+
+class CalibrationPD(models.Model):
+    risk_rating = models.IntegerField()
+    retail_pd = models.DecimalField(max_digits=7, decimal_places=6)
+    retail_portfolio_count = models.IntegerField()
+    corporate_pd = models.DecimalField(max_digits=7, decimal_places=6)
+    corporate_portfolio_count = models.IntegerField()
+
+    def __str__(self):
+        return f"Calibration PD: Risk Rating {self.risk_rating}"
+
+class CalibrationLGD(models.Model):
+    collateral_type_choices = {
+        "Mix": "mixed",
+        "Prop": "property",
+        "Uns": "unsecured",
+        "Veh": "Vehicle",
+    }
+
+    collateral_type = models.CharField(choices=collateral_type_choices, default="Uns")
+    retail_LGD = models.DecimalField(max_digits=7, decimal_places=6)
+    retail_portfolio_count = models.IntegerField()
+    corporate_LGD = models.DecimalField(max_digits=7, decimal_places=6)
+    corporate_portfolio_count = models.IntegerField()
+
+    def __str__(self):
+        return f"Calibration LGD: Collateral Type is {self.collateral_type}"
