@@ -1,34 +1,52 @@
 {% extends "loan_calculation/base.html" %}
+{% load static %}
+{% load humanize %}
 
 {% block heading %}
 Final Calculation:
 {% endblock %}
 
 {% block body %}
-    <table class="table">
-        <thead>
-            <tr>
-                <th scope="col"></th>
-                <th scope="col"></th>
-            </tr>
-        </thead>
-        <tbody>
-                <tr>
-                    <td>Loan Amount</td>
-                    <td>{{ new_loan.loan_amount }}</td>
-                </tr>
-                <tr>
-                    <td>Duration of Loan</td>
-                    <td>{{ new_loan.tenure }}</td>
-                </tr>
-                <tr>
-                    <td>Borrower Type</td>
-                    <td>{{ new_loan.b_type }}</td>
-                </tr>
-                <tr>
-                    <td>Risk Rating</td>
-                    <td>{{ new_loan.risk_rating }}</td>
-                </tr>
-        </tbody>
-    </table>
+<!-- ========================= hero-5 start ========================= -->
+    <div class="hero-section hero-style-5 img-bg" style="background-image: url('assets/img/hero/hero-5/hero-bg.svg')">
+        <div class="container">
+        <div class="row">
+            <div class="col-lg-5">
+                <div class="hero-content-wrapper">
+                    <div class="h6"><u>Loan applicant details</u></div><br>
+                    <table class="table" style="max-width: 800px;">
+                        <thead>
+                            <tr></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Loan Amount</td><td>{{ new_loan.loan_amount|floatformat:2|intcomma }}</td></tr>
+                            <tr><td>Duration of Loan</td><td>{{ new_loan.tenure }}</td></tr>
+                            <tr><td>Borrower Type</td><td>{{ new_loan.b_type }}</td></tr>
+                            <tr><td>Risk Rating</td><td>{{ new_loan.risk_rating }}</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-lg-2"></div>
+            <div class="col-lg-5 align-self-end">
+                <div class="hero-content-wrapper">
+                    <div class="h6"><u>Results after calculation</u></div><br>
+                    <table class="table">
+                        <thead>
+                            <tr></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Interest Rate</td><td>{{ new_loan.interest_rate|floatformat:4 }}</td></tr>
+                            <tr><td>Capital Requirement</td><td>{{ new_loan.capital_requirement|floatformat:2|intcomma }}</td></tr>
+                            <tr><td>Expected Revenue(12 months)</td><td>{{ new_loan.expected_revenue|floatformat:2|intcomma }}</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+  <!-- ========================= hero-5 end ========================= -->
 {% endblock %}
+
+

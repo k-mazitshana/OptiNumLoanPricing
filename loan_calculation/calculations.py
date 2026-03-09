@@ -11,8 +11,8 @@ def convert(table):
     data = table.objects.all()
     x = [i for i in data]
 
-    for j in rate_names:
-        x[index_id].j *= 100
+    for name in rate_names:
+        x[index_id].name *= 100
 
     return x
 

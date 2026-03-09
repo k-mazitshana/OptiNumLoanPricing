@@ -20,8 +20,14 @@ class LoanApplication(models.Model):
 
     loan_amount = models.FloatField()
     tenure = models.IntegerField()
-    b_type = models.CharField(choices=borrower_type_choices, default="Ret")
+    b_type = models.CharField(choices=borrower_type_choices, default="Retail")
     risk_rating = models.IntegerField(choices=Ratings)
+
+    client_pd = models.DecimalField(null=True, max_digits=6, decimal_places=5)
+    client_lgd = models.DecimalField(null=True, max_digits=6, decimal_places=5)
+    capital_requirement = models.FloatField(null=True)
+    interest_rate = models.DecimalField(null=True, max_digits=6, decimal_places=5)
+    expected_revenue = models.FloatField(null=True)
 
     def __str__(self):
         return f"Loan amount: {self.loan_amount}"

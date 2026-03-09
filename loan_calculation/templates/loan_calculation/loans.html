@@ -1,26 +1,56 @@
 {% extends "loan_calculation/base.html" %}
+{% load humanize %}
 
 {% block heading %}
 Final Calculation:
 {% endblock %}
 
 {% block body %}
-    <div id="carouselExample" class="carousel slide">
-        <div class="carousel-inner">
-            {% for i in data %}
-            <div class="carousel-item active">
-                {{ i.loan_amount }}
-            <img src="..." class="d-block w-100" alt="...">
+  <!-- ========================= feature style-5 start ========================= -->
+    <section id="feature" class="feature-section feature-style-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-xxl-5 col-xl-5 col-lg-7 col-md-8">
+            <div class="section-title text-center mb-60">
+              <h3 class="mb-15 wow fadeInUp" data-wow-delay=".2s">Loans on database</h3>
+              <p class="wow fadeInUp" data-wow-delay=".4s">This is a list of all loan applications that has gone through our system</p>
             </div>
-            {% endfor %}
+          </div>
         </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Previous</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Next</span>
-        </button>
-    </div>
+
+        <div class="row">
+          {% for i in data %}
+          <div class="col-md-6">
+            <div class="single-feature wow fadeInUp" data-wow-delay=".6s">
+              <div class="content">
+                <div class="row py-2">
+                  <div class="col">Loan amount:</div><div class="col">{{ i.loan_amount|floatformat:2|intcomma }}</div>
+                </div>
+                <div class="row">
+                  <div class="col">Borrower type:</div><div class="col">{{ i.b_type }}</div>
+                </div>
+                <div class="row py-2">
+                  <div class="col">Risk rating:</div><div class="col">{{ i.risk_rating }}</div>
+                </div>
+                <div class="row">
+                  <div class="col">Capital requirement:</div><div class="col">R {{ i.capital_requirement|floatformat:2|intcomma }}</div>
+                </div>
+                <div class="row py-2">
+                  <div class="col">Interest rate:</div><div class="col">{{ i.interest_rate|floatformat:4 }}</div>
+                </div>
+                <div class="row">
+                  <div class="col">Expected revenue:</div><div class="col">R {{ i.expected_revenue|floatformat:2|intcomma }}</div>
+                </div>
+                <div class="row py-2">
+                  <div class="col">Tenure (Months):</div><div class="col">{{ i.tenure }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+      </div>
+    </section>
+  <!-- ========================= feature style-5 end ========================= -->
 {% endblock %}

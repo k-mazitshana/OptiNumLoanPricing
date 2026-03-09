@@ -1,10 +1,25 @@
 {% extends "loan_calculation/base.html" %}
-
-{% block heading %}
-Front Page
-{% endblock %}
+{% load static %}
 
 {% block body %}
-<br><br>
-<a type="button" class="btn btn-primary" href="{% url 'index' %}">Loan Application</a>
+  <!-- ========================= hero-5 start ========================= -->
+    <div class="hero-section hero-style-5 img-bg" style="background-image: url('assets/img/hero/hero-5/hero-bg.svg')">
+        <div class="container">
+        <div class="row">
+            <div class="col-lg-6">
+            <div class="hero-content-wrapper">
+                <h2 class="mb-30 wow fadeInUp" data-wow-delay=".2s">Opti-Num Bank Credit Solutions</h2>
+                <p class="mb-30 wow fadeInUp" data-wow-delay=".4s">The system is powered by python statistical tools and machine learning models.</p>
+                <a href="{% url 'index' %}" class="button button-lg radius-50 wow fadeInUp" data-wow-delay=".6s"> Loan Application <i class="lni lni-chevron-right"></i> </a>
+            </div>
+            </div>
+            <div class="col-lg-6 align-self-end">
+            <div class="hero-image wow fadeInUp" data-wow-delay=".5s">
+                <img src="{% static 'loan_calculation/assets/img/hero/hero-5/hero-img.svg' %}" alt="">
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+  <!-- ========================= hero-5 end ========================= -->
 {% endblock %}
