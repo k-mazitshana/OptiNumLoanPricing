@@ -1,13 +1,20 @@
 #Statistics and plotting packages
 import numpy as np
 import pandas as pd
+from .models import Assumptions
 
-#------ Import Calibration data for Loan Calculation -------#
-calibrationPD_df = pd.read_excel("data/calibration.xlsx", sheet_name="Sheet1")
-calibrationPD_df.index = [i for i in range(1, 11)]
+#------ Convert decimal rates to percentage -------#
+def convert(table):
+    rate_names = ["jibar_rate", "prime_rate", "liquidity_prem", "ret_op_cost", "corp_op_cost", "roe", "coe", "basel_3"]
+    index_id = 0
 
-calibrationLGD_df = pd.read_excel("data/calibration.xlsx", sheet_name="Sheet2")
-calibrationLGD_df.index = calibrationLGD_df['Collateral_Type']
+    data = table.objects.all()
+    x = [i for i in data]
+
+    for j in rate_names:
+        x[index_id].j *= 100
+
+    return x
 
 #------- Define functions to calculate Interest Rate -------#
 def costFunds(jibar, liq):

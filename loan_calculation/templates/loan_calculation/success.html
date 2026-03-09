@@ -5,5 +5,30 @@ Final Calculation:
 {% endblock %}
 
 {% block body %}
-    {{ data }}
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col"></th>
+                <th scope="col"></th>
+            </tr>
+        </thead>
+        <tbody>
+                <tr>
+                    <td>Loan Amount</td>
+                    <td>{{ new_loan.loan_amount }}</td>
+                </tr>
+                <tr>
+                    <td>Duration of Loan</td>
+                    <td>{{ new_loan.tenure }}</td>
+                </tr>
+                <tr>
+                    <td>Borrower Type</td>
+                    <td>{{ new_loan.b_type }}</td>
+                </tr>
+                <tr>
+                    <td>Risk Rating</td>
+                    <td>{{ new_loan.risk_rating }}</td>
+                </tr>
+        </tbody>
+    </table>
 {% endblock %}

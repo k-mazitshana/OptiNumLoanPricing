@@ -1,4 +1,5 @@
 {% extends "loan_calculation/base.html" %}
+{% load humanize %}
 
 {% block heading %}
 Opti-Num Bank Loan Tables:
@@ -8,39 +9,33 @@ Opti-Num Bank Loan Tables:
     <table class="table">
         <thead>
             <tr>
-                <td><b>Parameter</b></td>
-                <td><b>Value</b></td>
+                <th scope="col">Parameter</th>
+                <th scope="col">Value</th>
             </tr>
         </thead>
-        <tbody>
+        <tbody>{% for j in data %}
             <tr>
-                <td>JIBAR rate</td>
-                <td>8.25%</td>
+                <td>JIBAR rate</td><td>{{ j.jibar_rate|floatformat:2 }} %</td>
             </tr>
             <tr>
-                <td>Liquidity rate</td>
-                <td>1.5%</td>
+                <td>Liquidity rate</td><td>{{ j.liquidity_prem|floatformat:2 }} %</td>
             </tr>
             <tr>
-                <td>Prime lending rate</td>
-                <td>11.75%</td>
+                <td>Prime lending rate</td><td>{{ j.prime_rate|floatformat:2 }} %</td>
             </tr>
             <tr>
-                <td>Operating Cost</td>
-                <td>Retail: R 3 500 + 0.5% of loan</td>
+                <td>Operating Cost</td><td>Retail: R 3 500 + {{ j.ret_op_cost|floatformat:2 }} % of loan</td>
             </tr>
             <tr>
-                <td></td>
-                <td>Corporate: 0.17% of loan</td>
+                <td></td><td>Corporate: {{ j.corp_op_cost|floatformat:2 }} % of loan</td>
             </tr>
             <tr>
-                <td>Target RoE</td>
-                <td>15%</td>
+                <td>Target RoE</td><td>{{ j.roe|floatformat:2 }} %</td>
             </tr>
             <tr>
-                <td>Cost of Equity</td>
-                <td>13%</td>
+                <td>Cost of Equity</td><td>{{ j.coe|floatformat:2 }} %</td>
             </tr>
+        {% endfor %}
         </tbody>
     </table>
 {% endblock %}

@@ -2,8 +2,8 @@ from django.db import models
 
 class LoanApplication(models.Model):
     borrower_type_choices = {
-        "Ret": "retail",
-        "Corp": "corporation",
+        "Retail": "retail",
+        "Corporate": "corporation",
     }
 
     class Ratings(models.IntegerChoices):
